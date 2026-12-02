@@ -1,0 +1,104 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   Blue Travel · Tokens de marca (Tailwind v4 @theme)
+   Para cambiar la identidad visual edita SOLO este bloque.
+   Colores de marca: #0dbfde · #ffffff · #0046bf · #cb8e25
+   ========================================================================== */
+@theme {
+  /* Marca */
+  --color-bt-blue: #0046bf; /* primario: confianza */
+  --color-bt-cyan: #0dbfde; /* secundario: dinamismo */
+  --color-bt-gold: #cb8e25; /* acento: CTA */
+  /* Derivados (no están en el manual; son variantes del azul de marca) */
+  --color-bt-navy: #00266b; /* fondos oscuros / footer */
+  --color-bt-ink: #0a1b3d; /* texto principal */
+  --color-bt-mist: #eef6fc; /* fondos suaves */
+  --color-bt-gold-soft: #f6e7c9;
+
+  /* Tipografía: Hagrid Text (ver README para agregar los archivos de la fuente).
+     Mientras no exista en el equipo, cae a Plus Jakarta Sans (Google Fonts). */
+  --font-sans: 'Hagrid Text', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+
+  /* Radios y sombras coherentes con el estilo moderno redondeado */
+  --radius-card: 1.75rem;
+  --shadow-soft: 0 10px 30px -12px rgb(0 38 107 / 0.25);
+  --shadow-lift: 0 24px 50px -18px rgb(0 38 107 / 0.4);
+
+  /* Animaciones */
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-float-slow: float 10s ease-in-out infinite reverse;
+  --animate-pop: pop 0.45s cubic-bezier(0.2, 1.2, 0.4, 1) both;
+
+  @keyframes float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -14px;
+    }
+  }
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* Fuente Hagrid Text: si la tienes instalada se usa local(); para publicarla en la web
+   copia los archivos a /public/fonts y descomenta las líneas url(). */
+@font-face {
+  font-family: 'Hagrid Text';
+  font-weight: 100 900;
+  font-display: swap;
+  src: local('Hagrid Text'), local('HagridText-Regular'), local('Hagrid Text Regular');
+  /* url('/fonts/HagridText-Regular.woff2') format('woff2'), */
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-bt-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-bt-gold;
+  }
+}
+
+/* Aparición al hacer scroll (la directiva `appReveal` agrega .is-visible).
+   Solo se activa si el usuario no pidió reducir movimiento. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(1.75rem);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
